@@ -2,6 +2,7 @@ payhere.onCompleted = function onCompleted(orderId) {
     console.log("Payment completed. OrderID:" + orderId);
     placeOrder(orderId);
     // Note: validate the payment and show success or failure page to the customer
+
 };
 
 // Payment window closed
@@ -146,16 +147,17 @@ function placeOrder(orderId) {
 
     r.onreadystatechange = function () {
 
-        if (r.readyState == 4) {
+        if (r.readyState === 4) {
 
-            if (r.status == 200) {
+            if (r.status === 200) {
 
                 let t = r.responseText;
-                // if (t == "success") {
-                //     window.location.href = 'home.php';
-                // } else {
-                     console.log(t);
-                // }
+                if (t === "success") {
+                    console.log("Successfully placed order");
+                    window.location.href = 'home.php';
+                } else {
+                     console.log("response = "+ t);
+                }
                 
             }
         }

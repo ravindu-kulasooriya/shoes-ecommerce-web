@@ -39,7 +39,7 @@ $cart_n = $cart_rs->num_rows;
 
 for ($i=0; $i < $cart_n; $i++) { 
 
-    echo $cart_n;
+//     echo $cart_n;
     
     $cart_data = $cart_rs->fetch_assoc();
 
